@@ -1,0 +1,24 @@
+title: Gate conditions in the gate and queue pages
+description: >
+  Shows a gate's risk, conditions and guidance on the gate definition page
+  and in the work queue's detail, at the disclosure level that shows a gate
+  in full, while the tableau and the queue's summary keep the one-line
+  criteria. tableaud reads the fields from tablo's views and renders
+  tabloio's brief at language 0.5.0, and serves a project at 0.4.0 as before.
+assignee: noreply@anthropic.com
+references:
+  - { url: https://github.com/nbyoung/tableaux/blob/main/.tableaux/tasks/a0de.yaml, text: "The gate conditions and the views that show them" }
+  - { url: https://github.com/nbyoung/tableaux/blob/main/VIEWS.md#gate-definition, text: "The gate definition view" }
+  - { url: https://github.com/nbyoung/tableaux/blob/main/VIEWS.md#contributor-work-queue, text: "The contributor work queue and its brief" }
+  - { url: https://github.com/nbyoung/tablo/blob/main/.tableaux/tasks/3d4f.yaml, text: "The views that carry the fields" }
+  - { url: https://github.com/nbyoung/tabloio/blob/main/.tableaux/tasks/5b01.yaml, text: "The brief that prints the fields" }
+  - { url: .tableaux/tasks/438a.yaml, text: "The gate definition template this task extends" }
+  - { url: .tableaux/tasks/db74.yaml, text: "The disclosure levels" }
+requires:
+  - { subproject: { url: https://github.com/nbyoung/tablo, id: "3d4f" }, from: design, to: design, text: The fields' shape in tablo's views }
+  - { subproject: { url: https://github.com/nbyoung/tablo, id: "3d4f" }, from: implementation, to: implementation, text: The tablo that reads 0.5.0 }
+  - { subproject: { url: https://github.com/nbyoung/tabloio, id: "5b01" }, from: implementation, to: implementation, text: The brief tableaud renders }
+junctions:
+  mockup:         { applies: false }
+  function:       { applies: false }
+parent: { id: "8608", order: 7 }
