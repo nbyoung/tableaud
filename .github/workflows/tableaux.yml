@@ -1,7 +1,10 @@
 # tableaud's own Tableaux workflow: the consumer workflow of the snapshot
-# action (design 1422), as snapshot/consumer.yml of nbyoung/tabloio gives it.
-# It validates the plan on every push and pull request and regenerates
-# TABLEAUX.md on main.
+# action (design 1422), as snapshot/consumer.yml of nbyoung/tabloio gives it,
+# with one step more. It validates the plan on every push and pull request and
+# regenerates TABLEAUX.md on main. The plan requires tasks of tablo and tabloio
+# by their URLs, and a tool reads such a project in a clone that a mapping
+# outside the project files names, so the step clones both and maps their URLs
+# there, as tabloio's own workflow does for tablo.
 name: Tableaux
 on:
   push:
@@ -18,4 +21,10 @@ jobs:
         with:
           fetch-depth: 0          # history: authorisation, reviews, dates
           submodules: recursive   # pins: recursive junctions read subprojects
+      - name: Clone the projects the plan requires by URL
+        run: |
+          git clone -q https://github.com/nbyoung/tablo "$RUNNER_TEMP/tablo"
+          git config --global tableaux.https://github.com/nbyoung/tablo.path "$RUNNER_TEMP/tablo"
+          git clone -q https://github.com/nbyoung/tabloio "$RUNNER_TEMP/tabloio"
+          git config --global tableaux.https://github.com/nbyoung/tabloio.path "$RUNNER_TEMP/tabloio"
       - uses: nbyoung/tabloio/snapshot@v0.2.0
