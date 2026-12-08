@@ -1,0 +1,68 @@
+diff --git a/internal/web/testdata/skipped-fields.txt b/internal/web/testdata/skipped-fields.txt
+index 847529e..327af86 100644
+--- a/internal/web/testdata/skipped-fields.txt
++++ b/internal/web/testdata/skipped-fields.txt
+@@ -1,4 +1,7 @@
+ assignment Assignment.Recursive
++assignment Gate.Conditions
+ assignment Gate.Criteria
++assignment Gate.Guidance
+ assignment Gate.Name
++assignment Gate.Risk
+ assignment Junction.Acts
+@@ -31,4 +34,7 @@ audit Finding.Demoted
+ audit FindingProvenance.Facts
++audit Gate.Conditions
+ audit Gate.Criteria
++audit Gate.Guidance
+ audit Gate.Name
++audit Gate.Risk
+ audit Mark.Junction
+@@ -47,4 +53,7 @@ authority DelegationRow.Parent
+ authority DelegationRow.Uncommitted
++authority Gate.Conditions
+ authority Gate.Criteria
++authority Gate.Guidance
+ authority Gate.Name
++authority Gate.Risk
+ authority Junction.Acts
+@@ -75,4 +84,7 @@ blockage Commit.Parents
+ blockage Commit.Trailers
++blockage Gate.Conditions
+ blockage Gate.Criteria
++blockage Gate.Guidance
+ blockage Gate.Name
++blockage Gate.Risk
+ blockage Junction.Acts
+@@ -111,4 +123,7 @@ context Commit.Files
+ context Commit.Parents
++context Gate.Conditions
+ context Gate.Criteria
++context Gate.Guidance
+ context Gate.Name
++context Gate.Risk
+ context GridRow.Depth
+@@ -139,4 +154,7 @@ history Commit.Parents
+ history File.Change
++history Gate.Conditions
+ history Gate.Criteria
++history Gate.Guidance
+ history Gate.Name
++history Gate.Risk
+ history History.Subject
+@@ -193,4 +211,7 @@ tableau Commit.Files
+ tableau Commit.Parents
++tableau Gate.Conditions
+ tableau Gate.Criteria
++tableau Gate.Guidance
+ tableau Gate.Name
++tableau Gate.Risk
+ tableau GridRow.Depth
+@@ -225,4 +246,7 @@ task Commit.Files
+ task Commit.Parents
++task Gate.Conditions
+ task Gate.Criteria
++task Gate.Guidance
+ task Gate.Name
++task Gate.Risk
+ task Junction.Acts
