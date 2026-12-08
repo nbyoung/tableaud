@@ -3,6 +3,7 @@ package web_test
 import (
 	"bufio"
 	"context"
+	"crypto/sha256"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -910,5 +911,60 @@ func TestRealAdaptersSetTheRank(t *testing.T) {
 		if cell.hasClass("s2") != (class == "s2") || cell.hasClass("s3") != (class == "s3") {
 			t.Errorf("the legend row of %s has the class %q", state, cell.Attr["class"])
 		}
+	}
+}
+
+// weatherStationDigests names the file that holds T6's digests.
+const weatherStationDigests = "testdata/real-weather-station.sha256"
+
+// TestRealPagesBeforeConditions covers T6: a project before the language
+// 0.5.0 serves the gate and queue pages byte for byte as the code before the
+// gate conditions served them. Each line of testdata/real-weather-station.sha256
+// holds the SHA-256 and the length of the main element of an address, or of
+// the whole body of a lazy part, with the viewer who asks. -update rewrites
+// the file.
+func TestRealPagesBeforeConditions(t *testing.T) {
+	dir, _ := realEntry(t, "weather-station")
+	src := realSource(t, dir)
+	raw, err := os.ReadFile(weatherStationDigests)
+	if err != nil && !*update {
+		t.Fatal(err)
+	}
+	var addresses [][2]string // viewer, target
+	for _, line := range strings.Split(strings.TrimSpace(string(raw)), "\n") {
+		if f := strings.Fields(line); len(f) == 4 {
+			addresses = append(addresses, [2]string{f[2], f[3]})
+		}
+	}
+	if *update {
+		addresses = [][2]string{
+			{"ada@example.org", "/gates?level=detail"},
+			{"ada@example.org", "/gates?level=provenance"},
+			{"ada@example.org", "/gates?task=9f31&level=detail"},
+			{"ada@example.org", "/queue?level=detail"},
+			{"ada@example.org", "/queue?person=dan@example.org&level=detail"},
+			{"ada@example.org", "/queue?brief=7b2e:defined"},
+			{"ben@example.org", "/queue?person=ada@example.org&part=item:auth-3c5d"},
+		}
+	}
+	var out strings.Builder
+	for _, a := range addresses {
+		viewer, target := a[0], a[1]
+		_, body := newDaemon(t, src, viewer).get(target, false)
+		if strings.Contains(target, "part=") {
+			_, body = newDaemon(t, src, viewer).get(target, true)
+		} else {
+			body = mainElement(t, body)
+		}
+		fmt.Fprintf(&out, "%x %d %s %s\n", sha256.Sum256([]byte(body)), len(body), viewer, target)
+	}
+	if *update {
+		if err := os.WriteFile(weatherStationDigests, []byte(out.String()), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
+	if got := out.String(); got != string(raw) {
+		t.Errorf("a page of weather-station changed:\n%s\nwant\n%s", got, raw)
 	}
 }
