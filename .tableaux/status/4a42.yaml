@@ -1,3 +1,3 @@
-gate: design
+gate: implementation
 state: nominal
-note: design/4a42.md with the owner's decisions of 2026-12-08 settles how the gate page and the queue's detail show a gate's risk, conditions and guidance; implementation moves the tablo pin to main and the tabloio pin once 5b01's implementation merges, and the corpus lock to the umbrella's 92d8eee
+note: The gate page and the queue draw a gate's risk, conditions and guidance, T1 to T11 stand as design/4a42.md maps them and the unit gate runs them with the corpus at 92d8eee; nothing waits

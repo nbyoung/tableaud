@@ -3,6 +3,7 @@ package web_test
 import (
 	"bufio"
 	"context"
+	"crypto/sha256"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -909,6 +910,256 @@ func TestRealAdaptersSetTheRank(t *testing.T) {
 		cell := root.byID("state-" + state).find("td")[0]
 		if cell.hasClass("s2") != (class == "s2") || cell.hasClass("s3") != (class == "s3") {
 			t.Errorf("the legend row of %s has the class %q", state, cell.Attr["class"])
+		}
+	}
+}
+
+// weatherStationDigests names the file that holds T6's digests.
+const weatherStationDigests = "testdata/real-weather-station.sha256"
+
+// TestRealPagesBeforeConditions covers T6: a project before the language
+// 0.5.0 serves the gate and queue pages byte for byte as the code before the
+// gate conditions served them. Each line of testdata/real-weather-station.sha256
+// holds the SHA-256 and the length of the main element of an address, or of
+// the whole body of a lazy part, with the viewer who asks. -update rewrites
+// the file.
+func TestRealPagesBeforeConditions(t *testing.T) {
+	dir, _ := realEntry(t, "weather-station")
+	src := realSource(t, dir)
+	raw, err := os.ReadFile(weatherStationDigests)
+	if err != nil && !*update {
+		t.Fatal(err)
+	}
+	var addresses [][2]string // viewer, target
+	for _, line := range strings.Split(strings.TrimSpace(string(raw)), "\n") {
+		if f := strings.Fields(line); len(f) == 4 {
+			addresses = append(addresses, [2]string{f[2], f[3]})
+		}
+	}
+	if *update {
+		addresses = [][2]string{
+			{"ada@example.org", "/gates?level=detail"},
+			{"ada@example.org", "/gates?level=provenance"},
+			{"ada@example.org", "/gates?task=9f31&level=detail"},
+			{"ada@example.org", "/queue?level=detail"},
+			{"ada@example.org", "/queue?person=dan@example.org&level=detail"},
+			{"ada@example.org", "/queue?brief=7b2e:defined"},
+			{"ben@example.org", "/queue?person=ada@example.org&part=item:auth-3c5d"},
+		}
+	}
+	var out strings.Builder
+	for _, a := range addresses {
+		viewer, target := a[0], a[1]
+		_, body := newDaemon(t, src, viewer).get(target, false)
+		if strings.Contains(target, "part=") {
+			_, body = newDaemon(t, src, viewer).get(target, true)
+		} else {
+			body = mainElement(t, body)
+		}
+		fmt.Fprintf(&out, "%x %d %s %s\n", sha256.Sum256([]byte(body)), len(body), viewer, target)
+	}
+	if *update {
+		if err := os.WriteFile(weatherStationDigests, []byte(out.String()), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
+	if got := out.String(); got != string(raw) {
+		t.Errorf("a page of weather-station changed:\n%s\nwant\n%s", got, raw)
+	}
+}
+
+// gateRow returns the row of a gate on the gate page, from its tr to its end.
+func gateRow(t *testing.T, doc, key string) string {
+	t.Helper()
+	i := strings.Index(doc, `<tr id="gate-`+key+`"`)
+	if i < 0 {
+		t.Fatalf("the gate page has no row for %s", key)
+	}
+	j := strings.Index(doc[i:], "</tr>")
+	if j < 0 {
+		t.Fatalf("the row of %s does not end", key)
+	}
+	return doc[i : i+j]
+}
+
+// fieldTerms are the labels a gate's fields and an authorisation's line draw.
+var fieldTerms = []string{"<dt>Risk</dt>", "<dt>Conditions</dt>", "<dt>Guidance</dt>", "<dt>Authorises</dt>"}
+
+// TestRealGateConditions covers T7: over the corpus entries of language 0.5.0
+// the gate page and the queue draw each gate's risk, conditions and guidance
+// where it states them, and only there.
+func TestRealGateConditions(t *testing.T) {
+	dir, _ := realEntry(t, "gate-conditions")
+	d := newDaemon(t, realSource(t, dir), "olive@example.org")
+
+	_, doc := d.get("/gates?level=detail", false)
+	undefined, defined := gateRow(t, doc, "undefined"), gateRow(t, doc, "defined")
+	design, release := gateRow(t, doc, "design"), gateRow(t, doc, "release")
+	if !strings.Contains(undefined, "<dt>Risk</dt>") || strings.Contains(undefined, "<dt>Conditions</dt>") || strings.Contains(undefined, "<dt>Guidance</dt>") {
+		t.Errorf("undefined draws a risk alone:\n%s", undefined)
+	}
+	for _, term := range fieldTerms {
+		if strings.Contains(defined, term) {
+			t.Errorf("defined states the criteria alone and draws %s", term)
+		}
+	}
+	for _, term := range fieldTerms[:3] {
+		if !strings.Contains(design, term) {
+			t.Errorf("design lacks %s", term)
+		}
+	}
+	items := design[strings.Index(design, "<ol class=\"notes\">"):]
+	items = items[:strings.Index(items, "</ol>")]
+	lis := strings.Split(strings.TrimPrefix(items, "<ol class=\"notes\">"), "</li>")
+	if len(lis) != 4 || !strings.HasSuffix(lis[2], "its sources: every externally sourced component, identified and referenced") {
+		t.Errorf("design lists its conditions as %q", lis)
+	}
+	if !strings.Contains(release, "<dt>Conditions</dt>") || strings.Contains(release, "<dt>Risk</dt>") || strings.Contains(release, "<dt>Guidance</dt>") {
+		t.Errorf("release draws conditions alone:\n%s", release)
+	}
+	_, glance := d.get("/gates", false)
+	if strings.Contains(glance, "<details class=\"detail\" open") || strings.Contains(glance, "<details open") {
+		t.Error("a fold of the gate page arrives open at glance")
+	}
+	for _, key := range []string{"undefined", "defined", "design", "release"} {
+		if row := gateRow(t, glance, key); !strings.Contains(row, "<code>"+key+"</code>") {
+			t.Errorf("glance: the row of %s lost its key", key)
+		}
+	}
+
+	pat := newDaemon(t, realSource(t, dir), "pat@example.org")
+	_, q := pat.get("/queue?level=detail", false)
+	other := newDaemon(t, realSource(t, dir), "olive@example.org")
+	_, part := other.get("/queue?person=pat@example.org&part=item:ready-b2c9", true)
+	for name, body := range map[string]string{"pat's queue": q, "the lazy part": part} {
+		for _, term := range fieldTerms[:3] {
+			if !strings.Contains(body, term) {
+				t.Errorf("%s lacks %s of work ready at design", name, term)
+			}
+		}
+		if strings.Contains(body, "<dt>Authorises</dt>") {
+			t.Errorf("%s draws Authorises for work ready", name)
+		}
+	}
+
+	alone, _ := realEntry(t, "gate-criteria-alone")
+	a := newDaemon(t, realSource(t, alone), "pat@example.org")
+	for _, target := range []string{"/gates?level=detail", "/queue?level=detail"} {
+		_, body := a.get(target, false)
+		for _, term := range fieldTerms {
+			if strings.Contains(body, term) {
+				t.Errorf("gate-criteria-alone: %s holds %s", target, term)
+			}
+		}
+	}
+}
+
+// TestRealGateConditionsRaised covers the last case of T7: the language is
+// raised in the commit after pat records the leaf at design, so the gate page
+// draws design's fields at main and none at the commit before, and pat's
+// reaffirmation at design draws none.
+func TestRealGateConditionsRaised(t *testing.T) {
+	dir, labels := realEntry(t, "gate-conditions-raised")
+	pat := newDaemon(t, realSource(t, dir), "pat@example.org")
+	_, after := pat.get("/gates?level=detail", false)
+	if row := gateRow(t, after, "design"); !strings.Contains(row, "<dt>Conditions</dt>") {
+		t.Errorf("the gate page at main lacks design's conditions:\n%s", row)
+	}
+	_, before := pat.get("/gates?level=detail&ref="+labels["C2"], false)
+	for _, term := range fieldTerms {
+		if strings.Contains(before, term) {
+			t.Errorf("the gate page before the raise holds %s", term)
+		}
+	}
+	_, q := pat.get("/queue?level=detail", false)
+	if !strings.Contains(q, `id="d-reaff-b2c9"`) {
+		t.Error("pat's queue holds no reaffirmation of b2c9")
+	}
+	for _, term := range fieldTerms {
+		if strings.Contains(q, term) {
+			t.Errorf("pat's queue holds %s: the reaffirmation at design draws none", term)
+		}
+	}
+}
+
+// TestRealBundleConditions covers T9: the export of gate-conditions passes the
+// rules of the bundle, and the text of design's third condition stands in the
+// gate page and in pat's queue alone, each time inside a details.detail.
+func TestRealBundleConditions(t *testing.T) {
+	dir, _ := realEntry(t, "gate-conditions")
+	out := filepath.Join(t.TempDir(), "public")
+	if _, err := export.Run(context.Background(), realSource(t, dir), export.Options{Out: out, Ref: "main", Tableaud: "0.1.0", Tablo: "0.1.0"}); err != nil {
+		t.Fatal(err)
+	}
+	const third = "The design names its sources: every externally sourced component, identified and referenced"
+	holders := map[string]bool{}
+	err := filepath.WalkDir(out, func(path string, e os.DirEntry, err error) error {
+		if err != nil || !strings.HasSuffix(path, ".html") {
+			return err
+		}
+		b, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		rel, _ := filepath.Rel(out, path)
+		root := mustParse(t, string(b))
+		for _, bad := range append(check(root), checkAccess(root)...) {
+			t.Errorf("%s: %s", rel, bad)
+		}
+		for _, bad := range disclosure(nil, "/"+rel+"?level=glance", root, false) {
+			t.Error(bad)
+		}
+		root.walk(func(n *Node) bool {
+			if n.Tag == "li" && n.Parent != nil && n.Parent.hasClass("notes") && strings.Contains(n.text(false), third) {
+				holders[rel] = true
+				if d := n.ancestor("details"); d == nil || !d.hasClass("detail") {
+					t.Errorf("%s: the third condition stands outside a details.detail", rel)
+				}
+			}
+			return true
+		})
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(holders) != 2 || !holders["gates.html"] || !holders["queue-pat@example.org.html"] {
+		t.Errorf("the third condition stands in %v", holders)
+	}
+}
+
+// TestRealBriefConditions covers T8: pat's brief of b2c9 at design holds, in
+// its textarea, the risk and the three conditions of design in order, and
+// holds neither on gate-criteria-alone. The text is tabloio's, printed whole.
+func TestRealBriefConditions(t *testing.T) {
+	brief := func(entry string) string {
+		dir, _ := realEntry(t, entry)
+		n := newDaemon(t, realSource(t, dir), "pat@example.org").page("/queue?brief=b2c9:design").byID("brief-b2c9")
+		if n == nil {
+			t.Fatalf("%s: the page holds no brief of b2c9", entry)
+		}
+		return n.text(false)
+	}
+	text := brief("gate-conditions")
+	at := -1
+	for _, part := range []string{
+		"Risk ", "The solution does not hold across every environment",
+		"1. The design models the composite system's function",
+		"2. The design defines the field evaluation criteria",
+		"3. The design names its sources: every externally sourced component,",
+	} {
+		i := strings.Index(text, part)
+		if i <= at {
+			t.Errorf("the brief lacks %q after offset %d:\n%.1500s", part, at, text)
+			continue
+		}
+		at = i
+	}
+	plain := brief("gate-criteria-alone")
+	for _, part := range []string{"Risk ", "Conditions ", "Guidance "} {
+		if strings.Contains(plain, part) {
+			t.Errorf("the brief of gate-criteria-alone holds %q", part)
 		}
 	}
 }

@@ -124,9 +124,11 @@ a policy:
   requirement moves to that release's tag when the module tags it. A second
   requirement, on `github.com/nbyoung/tabloio`, gives the exported `brief`
   package, so that the queue's brief and tabloio's are one text; it follows
-  the same rule. `go.mod` requires `tablo` `v0.2.1`, whose task view gives a
-  parent a provenance command that reaches its deciding commit, and tabloio
-  `v0.2.0`, the first tabloio that reads the language 0.4.0.
+  the same rule. `go.mod` requires `tablo` at the pseudo-version
+  `v0.2.2-0.20261208151155-973fb739a987` of its `main`, whose views give a
+  gate its risk, conditions and guidance of the language 0.5.0, and `tabloio`
+  at the pseudo-version `v0.2.2-0.20261208181502-ed93f69b9ba4` of its `main`,
+  whose brief prints them. Each requirement moves to its module's next tag.
 - `go.mod` never carries a `replace`. Day-to-day work across the subprojects
   uses a personal `go.work` in the directory above the checkouts, which points
   at `./tablo` and the others and stays uncommitted, as the tooling plan's next

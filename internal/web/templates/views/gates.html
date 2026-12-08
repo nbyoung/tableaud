@@ -8,7 +8,8 @@
 <caption>A tableau shows one column per gate, in this order, under the gate's symbol. A task's status names the gate the task has last completed.</caption>
 <thead><tr><th scope="col" class="num">#</th><th scope="col" class="gate">Symbol</th><th scope="col">Gate, with its criteria</th><th scope="col">Key</th></tr></thead>
 <tbody>
-{{range $i, $g := .Gates}}<tr id="{{.Anchor}}"><td class="num">{{add $i 1}}</td><td class="cell"><span aria-hidden="true">{{.Sym.Glyph}}</span></td><th scope="row">{{template "fold" .Fold}}<summary id="{{.Fold.ID}}-s">{{.Title}}</summary><p>{{.Text}}</p></details></th><td><code>{{.Key}}</code></td></tr>
+{{range $i, $g := .Gates}}<tr id="{{.Anchor}}"><td class="num">{{add $i 1}}</td><td class="cell"><span aria-hidden="true">{{.Sym.Glyph}}</span></td><th scope="row">{{template "fold" .Fold}}<summary id="{{.Fold.ID}}-s">{{.Title}}</summary><p>{{.Text}}</p>{{with .Fields}}<dl class="fields">
+{{template "gate-fields" .}}</dl>{{end}}</details></th><td><code>{{.Key}}</code></td></tr>
 {{end}}</tbody>
 </table>
 </div>

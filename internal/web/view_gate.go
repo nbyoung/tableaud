@@ -30,13 +30,14 @@ func (v *GateView) Source(id string) Fold {
 type LegendRow struct {
 	Anchor   string // the row id: "gate-design", "state-nominal", "reason-review", "mark-agent"
 	Sym      Sym
-	Key      string // "" for a mark
-	Title    string // a gate's name or a mark's meaning; "" for a state and a reason, which show the key
-	Text     string // a gate's criteria, a state's or reason's synopsis, a mark's kind
-	Severity int    // a state's severity
-	Reserved bool   // the reason the method reserves
-	Fold     Fold   // class "detail"
-	Rank     int    // a state's severity rank, 0 to 3, as SeverityRank gives it
+	Key      string      // "" for a mark
+	Title    string      // a gate's name or a mark's meaning; "" for a state and a reason, which show the key
+	Text     string      // a gate's criteria, a state's or reason's synopsis, a mark's kind
+	Severity int         // a state's severity
+	Reserved bool        // the reason the method reserves
+	Fold     Fold        // class "detail"
+	Rank     int         // a state's severity rank, 0 to 3, as SeverityRank gives it
+	Fields   *GateFields // a gate's risk, conditions and guidance; nil for a state, a reason, a mark and a gate that states none
 }
 
 // FileFact is the commit that last changed one project file.

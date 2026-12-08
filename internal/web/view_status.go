@@ -233,6 +233,8 @@ type ItemBody struct {
 	Criteria     string
 	GateName     string
 	Gate         Sym
+	Authorises   *GateLine   // an authorisation owed at a gate after the definition gate: the definition gate, where it states a field of language 0.5.0; else nil
+	Fields       *GateFields // review, ready, waiting: the item's gate's; authorisation: the definition gate's; reaffirmation: nil
 	Contributor  string
 	Model        string
 	ContribBy    *TaskRef

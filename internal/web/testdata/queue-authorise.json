@@ -1,0 +1,238 @@
+{
+ "Body": {
+  "Person": "olive@example.org",
+  "Total": 2,
+  "Kinds": [
+   {
+    "Anchor": "k-review",
+    "Ord": 1,
+    "Title": "Reviews owed",
+    "Name": "reviews owed",
+    "Count": 0,
+    "Why": "No status carries the reason review at a junction this person reviews.",
+    "Items": null
+   },
+   {
+    "Anchor": "k-auth",
+    "Ord": 2,
+    "Title": "Authorisations owed",
+    "Name": "authorisations owed",
+    "Count": 1,
+    "Why": "",
+    "Items": [
+     {
+      "Shown": [
+       {
+        "Anchor": "auth-c3d4",
+        "Task": {
+         "ID": "c3d4",
+         "Title": "Proposal",
+         "Href": "V/task"
+        },
+        "Mine": false,
+        "Gate": {
+         "Glyph": "❔",
+         "Name": "undefined"
+        },
+        "Agent": null,
+        "Model": "",
+        "Since": "2026-09-03",
+        "Cause": "proposed: the deciding commit is not by an authority",
+        "Age": "",
+        "Fold": {
+         "ID": "d-auth-c3d4",
+         "Class": "detail",
+         "Open": true,
+         "Src": "",
+         "Alt": ""
+        },
+        "Body": {
+         "Criteria": "No one has started work on the definition",
+         "GateName": "Undefined",
+         "Gate": {
+          "Glyph": "❔",
+          "Name": "undefined"
+         },
+         "Authorises": {
+          "Gate": {
+           "Glyph": "📝",
+           "Name": "defined"
+          },
+          "Name": "Defined",
+          "Criteria": "Title, description, assignee and references define the outcome"
+         },
+         "Fields": {
+          "Risk": "Nobody agrees what the task delivers, why, or who answers for it",
+          "Conditions": [
+           "The title is a noun phrase that names the main artefact the task delivers",
+           "The description states the outcome"
+          ],
+          "Guidance": null
+         },
+         "Contributor": "pat@example.org",
+         "Model": "",
+         "ContribBy": null,
+         "Reviewer": "",
+         "ReviewerBy": null,
+         "ByDefault": "",
+         "Self": false,
+         "References": [
+          {
+           "Text": "",
+           "URL": "README.md",
+           "Href": "",
+           "By": null
+          }
+         ],
+         "Requires": null,
+         "Unblocks": null,
+         "Status": {
+          "Gate": {
+           "Glyph": "❔",
+           "Name": "undefined"
+          },
+          "State": {
+           "Glyph": "⚪",
+           "Name": "undefined"
+          },
+          "Reason": null,
+          "Note": "",
+          "Date": "2026-09-03",
+          "Recorder": "",
+          "From": null,
+          "Snapshot": null
+         },
+         "Commit": "8d28151",
+         "BriefCommand": "tabloio queue --person olive@example.org --ref main --brief c3d4 undefined",
+         "Brief": null
+        }
+       }
+      ],
+      "Rest": null,
+      "Fold": {
+       "ID": "",
+       "Class": "",
+       "Open": false,
+       "Src": "",
+       "Alt": ""
+      },
+      "Alike": ""
+     }
+    ]
+   },
+   {
+    "Anchor": "k-ready",
+    "Ord": 3,
+    "Title": "Work ready",
+    "Name": "work ready",
+    "Count": 0,
+    "Why": "No next junction names this person as contributor with every due requirement met.",
+    "Items": null
+   },
+   {
+    "Anchor": "k-reaff",
+    "Ord": 4,
+    "Title": "Reaffirmations",
+    "Name": "reaffirmations",
+    "Count": 1,
+    "Why": "",
+    "Items": [
+     {
+      "Shown": [
+       {
+        "Anchor": "reaff-b2c9",
+        "Task": {
+         "ID": "b2c9",
+         "Title": "Leaf",
+         "Href": "V/task"
+        },
+        "Mine": false,
+        "Gate": {
+         "Glyph": "📝",
+         "Name": "defined"
+        },
+        "Agent": null,
+        "Model": "",
+        "Since": "2026-09-01",
+        "Cause": "",
+        "Age": "2 days",
+        "Fold": {
+         "ID": "d-reaff-b2c9",
+         "Class": "detail",
+         "Open": true,
+         "Src": "",
+         "Alt": ""
+        },
+        "Body": {
+         "Criteria": "Title, description, assignee and references define the outcome",
+         "GateName": "Defined",
+         "Gate": {
+          "Glyph": "📝",
+          "Name": "defined"
+         },
+         "Authorises": null,
+         "Fields": null,
+         "Contributor": "pat@example.org",
+         "Model": "",
+         "ContribBy": null,
+         "Reviewer": "",
+         "ReviewerBy": null,
+         "ByDefault": "",
+         "Self": false,
+         "References": [
+          {
+           "Text": "",
+           "URL": "README.md",
+           "Href": "",
+           "By": null
+          }
+         ],
+         "Requires": null,
+         "Unblocks": null,
+         "Status": {
+          "Gate": {
+           "Glyph": "📝",
+           "Name": "defined"
+          },
+          "State": {
+           "Glyph": "🟢",
+           "Name": "nominal"
+          },
+          "Reason": null,
+          "Note": "",
+          "Date": "2026-09-01",
+          "Recorder": "olive@example.org",
+          "From": null,
+          "Snapshot": null
+         },
+         "Commit": "8ce7d99",
+         "BriefCommand": "tabloio queue --person olive@example.org --ref main --brief b2c9 defined",
+         "Brief": null
+        }
+       }
+      ],
+      "Rest": null,
+      "Fold": {
+       "ID": "",
+       "Class": "",
+       "Open": false,
+       "Src": "",
+       "Alt": ""
+      },
+      "Alike": ""
+     }
+    ]
+   },
+   {
+    "Anchor": "k-waiting",
+    "Ord": 5,
+    "Title": "Work waiting",
+    "Name": "work waiting",
+    "Count": 0,
+    "Why": "No next junction of this person waits on a requirement or a reason.",
+    "Items": null
+   }
+  ]
+ },
+ "View": "queue"
+}

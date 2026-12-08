@@ -59,7 +59,7 @@ th.num { text-align: right; }
 tfoot th, tfoot td { border-top: 2px solid var(--line); font-weight: 600; }
 pre { background: var(--band); font-family: var(--mono); font-size: .8125rem; margin: .5rem 0; overflow-wrap: anywhere; padding: .5rem .75rem; white-space: pre-wrap; }
 blockquote { border-left: 3px solid var(--line); margin: .25rem 0; padding-left: .75rem; }
-ul.notes { margin: .25rem 0; padding-left: 1.25rem; }
+ul.notes, ol.notes { margin: .25rem 0; padding-left: 1.25rem; }
 p.key { color: var(--muted); font-size: .875rem; }
 p.empty { background: var(--band); padding: .5rem .75rem; }
 .proposed { background: var(--mark); padding: 0 .3rem; }
