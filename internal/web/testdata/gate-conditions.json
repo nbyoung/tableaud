@@ -1,0 +1,399 @@
+{
+ "Body": {
+  "Gates": [
+   {
+    "Anchor": "gate-undefined",
+    "Sym": {
+     "Glyph": "❔",
+     "Name": "undefined"
+    },
+    "Key": "undefined",
+    "Title": "Undefined",
+    "Text": "No one has started work on the definition",
+    "Severity": 0,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-gate-undefined",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 0,
+    "Fields": {
+     "Risk": "None; the gate records a need and retires no risk",
+     "Conditions": null,
+     "Guidance": null
+    }
+   },
+   {
+    "Anchor": "gate-defined",
+    "Sym": {
+     "Glyph": "📝",
+     "Name": "defined"
+    },
+    "Key": "defined",
+    "Title": "Defined",
+    "Text": "Title, description, assignee and references define the outcome",
+    "Severity": 0,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-gate-defined",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 0,
+    "Fields": null
+   },
+   {
+    "Anchor": "gate-design",
+    "Sym": {
+     "Glyph": "📐",
+     "Name": "design"
+    },
+    "Key": "design",
+    "Title": "Design",
+    "Text": "A model and sufficient tests exist",
+    "Severity": 0,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-gate-design",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 0,
+    "Fields": {
+     "Risk": "The solution does not hold across every environment, input and interface, or its parts do not compose",
+     "Conditions": [
+      "The design models the composite system's function and performance well enough to implement from",
+      "The design defines the field evaluation criteria that the validation gate applies",
+      "The design names its sources: every externally sourced component, identified and referenced"
+     ],
+     "Guidance": [
+      "Sufficient means a reviewer can derive the implementation and its tests without making a further design decision"
+     ]
+    }
+   },
+   {
+    "Anchor": "gate-release",
+    "Sym": {
+     "Glyph": "🚀",
+     "Name": "release"
+    },
+    "Key": "release",
+    "Title": "Release",
+    "Text": "All variants documented and approved",
+    "Severity": 0,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-gate-release",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 0,
+    "Fields": {
+     "Risk": "",
+     "Conditions": [
+      "The released artefacts are exactly the validated ones, identified by version and digest"
+     ],
+     "Guidance": null
+    }
+   }
+  ],
+  "States": [
+   {
+    "Anchor": "state-undefined",
+    "Sym": {
+     "Glyph": "⚪",
+     "Name": "undefined"
+    },
+    "Key": "undefined",
+    "Title": "",
+    "Text": "The work has not yet been defined",
+    "Severity": 0,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-state-undefined",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 0,
+    "Fields": null
+   },
+   {
+    "Anchor": "state-nominal",
+    "Sym": {
+     "Glyph": "🟢",
+     "Name": "nominal"
+    },
+    "Key": "nominal",
+    "Title": "",
+    "Text": "The work is proceeding as expected",
+    "Severity": 1,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-state-nominal",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 1,
+    "Fields": null
+   },
+   {
+    "Anchor": "state-stalled",
+    "Sym": {
+     "Glyph": "🔴",
+     "Name": "stalled"
+    },
+    "Key": "stalled",
+    "Title": "",
+    "Text": "Practically all progress has stalled",
+    "Severity": 3,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-state-stalled",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 2,
+    "Fields": null
+   },
+   {
+    "Anchor": "state-complete",
+    "Sym": {
+     "Glyph": "✅",
+     "Name": "complete"
+    },
+    "Key": "complete",
+    "Title": "",
+    "Text": "All deliverables satisfy their requirements",
+    "Severity": 0,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-state-complete",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 0,
+    "Fields": null
+   }
+  ],
+  "Reasons": [
+   {
+    "Anchor": "reason-blocked",
+    "Sym": {
+     "Glyph": "⛔",
+     "Name": "blocked"
+    },
+    "Key": "blocked",
+    "Title": "",
+    "Text": "An external resource is unavailable",
+    "Severity": 0,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-reason-blocked",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 0,
+    "Fields": null
+   }
+  ],
+  "Marks": [
+   {
+    "Anchor": "mark-person",
+    "Sym": {
+     "Glyph": "🧑",
+     "Name": "a person contributes"
+    },
+    "Key": "",
+    "Title": "A person contributes",
+    "Text": "A plain junction",
+    "Severity": 0,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-mark-person",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 0,
+    "Fields": null
+   },
+   {
+    "Anchor": "mark-agent",
+    "Sym": {
+     "Glyph": "🤖",
+     "Name": "an agent contributes"
+    },
+    "Key": "",
+    "Title": "An agent contributes",
+    "Text": "A plain junction",
+    "Severity": 0,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-mark-agent",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 0,
+    "Fields": null
+   },
+   {
+    "Anchor": "mark-reviewer",
+    "Sym": {
+     "Glyph": "👀",
+     "Name": "a reviewer accepts"
+    },
+    "Key": "",
+    "Title": "A reviewer accepts",
+    "Text": "A plain junction",
+    "Severity": 0,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-mark-reviewer",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 0,
+    "Fields": null
+   },
+   {
+    "Anchor": "mark-subproject",
+    "Sym": {
+     "Glyph": "🪆",
+     "Name": "a subproject does the work"
+    },
+    "Key": "",
+    "Title": "A subproject does the work",
+    "Text": "A recursive junction",
+    "Severity": 0,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-mark-subproject",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 0,
+    "Fields": null
+   },
+   {
+    "Anchor": "mark-exempt",
+    "Sym": {
+     "Glyph": "—",
+     "Name": "the gate does not apply"
+    },
+    "Key": "",
+    "Title": "The gate does not apply",
+    "Text": "A junction whose gate does not apply",
+    "Severity": 0,
+    "Reserved": false,
+    "Fold": {
+     "ID": "d-mark-exempt",
+     "Class": "detail",
+     "Open": true,
+     "Src": "",
+     "Alt": ""
+    },
+    "Rank": 0,
+    "Fields": null
+   }
+  ],
+  "Version": "0.5.0",
+  "Files": [
+   {
+    "Path": ".tableaux/gates.yaml",
+    "Commit": {
+     "Hash": "8ce7d99",
+     "Full": "8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e",
+     "Subject": "Commit the gate-conditions entry",
+     "Date": "2026-09-01",
+     "Author": "Olive Marsh <olive@example.org>",
+     "Committer": "Olive Marsh <olive@example.org>",
+     "Trailers": null
+    }
+   },
+   {
+    "Path": ".tableaux/version.yaml",
+    "Commit": {
+     "Hash": "8ce7d99",
+     "Full": "8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e",
+     "Subject": "Commit the gate-conditions entry",
+     "Date": "2026-09-01",
+     "Author": "Olive Marsh <olive@example.org>",
+     "Committer": "Olive Marsh <olive@example.org>",
+     "Trailers": null
+    }
+   }
+  ],
+  "Trunk": "main",
+  "Prov": {
+   "ID": "prov-legend",
+   "Class": "prov",
+   "Open": false,
+   "Src": "",
+   "Alt": ""
+  },
+  "Commands": [
+   "git show 8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e:.tableaux/gates.yaml",
+   "git show 8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e:.tableaux/version.yaml",
+   "git log -1 --format='%H %as %an <%ae> / %cn <%ce> %s' 8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e -- .tableaux/gates.yaml",
+   "git log -1 --format='%H %as %an <%ae> / %cn <%ce> %s' 8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e -- .tableaux/version.yaml"
+  ],
+  "Task": null,
+  "Sources": {
+   "prov-gates": {
+    "ID": "prov-gates",
+    "Class": "prov",
+    "Open": false,
+    "Src": "",
+    "Alt": ""
+   },
+   "prov-marks": {
+    "ID": "prov-marks",
+    "Class": "prov",
+    "Open": false,
+    "Src": "",
+    "Alt": ""
+   },
+   "prov-reasons": {
+    "ID": "prov-reasons",
+    "Class": "prov",
+    "Open": false,
+    "Src": "",
+    "Alt": ""
+   },
+   "prov-states": {
+    "ID": "prov-states",
+    "Class": "prov",
+    "Open": false,
+    "Src": "",
+    "Alt": ""
+   }
+  }
+ },
+ "View": "gates"
+}

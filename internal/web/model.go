@@ -92,6 +92,23 @@ type Reference struct {
 	By   *TaskRef
 }
 
+// GateFields is what language 0.5.0 adds to a gate beside its criteria: its
+// risk, its conditions and its guidance, each empty where the gate states
+// none. A page holds a *GateFields, nil where the gate states none of the
+// three, so a gate of a project before 0.5.0 draws as it drew before.
+type GateFields struct {
+	Risk       string
+	Conditions []string // in the order of gates.yaml: a reviewer names one by its place
+	Guidance   []string // in the order of gates.yaml
+}
+
+// GateLine is one gate on one line: its symbol, its name and its criteria.
+type GateLine struct {
+	Gate     Sym
+	Name     string
+	Criteria string
+}
+
 // Run is a list under the fold rule: the rows a page shows, and the rest.
 type Run[T any] struct {
 	Shown []T

@@ -149,9 +149,6 @@ context Step.Status
 gates Commit.AuthorTime
 gates Commit.Files
 gates Commit.Parents
-gates Gate.Conditions
-gates Gate.Guidance
-gates Gate.Risk
 history Commit.AuthorTime
 history Commit.Parents
 history File.Change
@@ -184,9 +181,6 @@ queue Commit.Files
 queue Commit.Parents
 queue Commit.Subject
 queue Commit.Trailers
-queue Gate.Conditions
-queue Gate.Guidance
-queue Gate.Risk
 queue ItemDetail.AlsoRequiredBy
 queue ItemDetail.Authorisation
 queue ItemDetail.ParentUnblocks

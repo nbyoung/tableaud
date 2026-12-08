@@ -102,7 +102,7 @@ func GateFrom(d *view.Gates, e Env) *GateView {
 	for _, g := range d.Legend.Gates {
 		v.Gates = append(v.Gates, LegendRow{
 			Anchor: "gate-" + g.Key, Sym: e.Legend.Gate(g.Key), Key: g.Key, Title: g.Name, Text: g.Criteria,
-			Fold: e.Fold("detail", "d-gate-"+g.Key, "", ""),
+			Fold: e.Fold("detail", "d-gate-"+g.Key, "", ""), Fields: fieldsOf(g),
 		})
 	}
 	for _, s := range d.Legend.States {
@@ -137,6 +137,21 @@ func GateFrom(d *view.Gates, e Env) *GateView {
 		v.Task = gateTask(d, e)
 	}
 	return v
+}
+
+// fieldsOf returns the risk, the conditions and the guidance a gate of
+// tablo's legend states, or nil where it states none of the three: every gate
+// of a project before language 0.5.0, as tablo gives it (3d4f D1). It copies
+// both lists, so a model never shares a slice with tablo's data.
+func fieldsOf(g view.Gate) *GateFields {
+	if g.Risk == "" && len(g.Conditions) == 0 && len(g.Guidance) == 0 {
+		return nil
+	}
+	return &GateFields{
+		Risk:       g.Risk,
+		Conditions: append([]string(nil), g.Conditions...),
+		Guidance:   append([]string(nil), g.Guidance...),
+	}
 }
 
 // junctionKind words the kind of junction that shows a mark.

@@ -49,10 +49,7 @@ func QueueFrom(d *view.Queue, e Env) *QueueView {
 	if v.Person == "" {
 		v.Person = p.SeenBy().Email
 	}
-	criteria, names := map[string]string{}, map[string]string{}
-	for _, g := range d.Legend.Gates {
-		criteria[g.Key], names[g.Key] = g.Criteria, g.Name
-	}
+	l := legendOfQueue(d.Legend)
 	briefTask, briefGate, _ := strings.Cut(p.Params.Brief, ":")
 	var text string
 	if d.QueueProvenance != nil && d.Brief != nil && p.Params.Brief != "" {
@@ -71,7 +68,7 @@ func QueueFrom(d *view.Queue, e Env) *QueueView {
 				continue
 			}
 			mine := it.Task.ID == briefTask && it.Gate == briefGate
-			q := e.queueItem(it, mine, v.Person, criteria, names)
+			q := e.queueItem(it, mine, v.Person, l)
 			if mine && text != "" && q.Body != nil {
 				q.Body.Brief = &Brief{
 					Fold: Fold{ID: "prov-" + q.Anchor, Class: "prov", Open: true}, // the brief parameter opens it
@@ -140,9 +137,50 @@ func itemAnchor(it view.QueueItem) string {
 	return it.Kind + "-" + it.Task.ID
 }
 
+// queueLegend is what a queue item reads of the legend: each gate by its
+// key, and the definition gate.
+type queueLegend struct {
+	gates      map[string]view.Gate
+	definition *view.Gate // the first gate after undefined; nil where the legend holds fewer than two gates
+}
+
+// legendOfQueue indexes tablo's legend for the items. The legend holds every
+// gate in file order, undefined first, so its second gate is the definition
+// gate (3d4f, "The views").
+func legendOfQueue(l view.Legend) queueLegend {
+	q := queueLegend{gates: map[string]view.Gate{}}
+	for _, g := range l.Gates {
+		q.gates[g.Key] = g
+	}
+	if len(l.Gates) > 1 {
+		q.definition = &l.Gates[1]
+	}
+	return q
+}
+
+// gateFields gives an item's body the fields of language 0.5.0 by the item's
+// kind (VIEWS.md, Contributor work queue, detail): a review owed, work ready
+// and work waiting take those of the gate the work reaches; an authorisation
+// owed takes the definition gate's, and draws that gate under its own line
+// where the item's gate is another; a reaffirmation takes none, since the
+// work at its gate is done.
+func (e Env) gateFields(b *ItemBody, kind string, g view.Gate, def *view.Gate) {
+	switch kind {
+	case "review", "ready", "waiting":
+		b.Fields = fieldsOf(g)
+	case "authorisation":
+		if def == nil {
+			return
+		}
+		if b.Fields = fieldsOf(*def); b.Fields != nil && def.Key != g.Key {
+			b.Authorises = &GateLine{Gate: e.Legend.Gate(def.Key), Name: def.Name, Criteria: def.Criteria}
+		}
+	}
+}
+
 // queueItem builds one item; mine marks the item the brief parameter names,
 // whose detail arrives open.
-func (e Env) queueItem(it view.QueueItem, mine bool, person string, criteria, names map[string]string) QueueItem {
+func (e Env) queueItem(it view.QueueItem, mine bool, person string, l queueLegend) QueueItem {
 	anchor := itemAnchor(it)
 	q := QueueItem{
 		Anchor: anchor, Task: e.taskRef(it.Task), Mine: mine, Gate: e.Legend.Gate(it.Gate),
@@ -169,10 +207,12 @@ func (e Env) queueItem(it view.QueueItem, mine bool, person string, criteria, na
 	if q.Fold.Src != "" {
 		return q // a lazy detail holds no body
 	}
+	g := l.gates[it.Gate]
 	b := &ItemBody{
-		Criteria: criteria[it.Gate], GateName: names[it.Gate], Gate: q.Gate,
+		Criteria: g.Criteria, GateName: g.Name, Gate: q.Gate,
 		BriefCommand: "tabloio queue --person " + person + " --ref " + e.ref() + " --brief " + it.Task.ID + " " + it.Gate,
 	}
+	e.gateFields(b, it.Kind, g, l.definition)
 	q.Body = b
 	if it.ItemDetail == nil {
 		return q // below detail the body holds the gate and the command alone

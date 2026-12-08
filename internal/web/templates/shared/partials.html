@@ -46,6 +46,12 @@
 {{range .}}<li>{{.Text}}{{if .URL}}{{if .Text}}, {{end}}{{if .Href}}<a href="{{.Href}}"><code>{{.URL}}</code></a>{{else}}<code>{{.URL}}</code>{{end}}{{end}}{{with .By}}, stated by {{template "task" .}}{{end}}</li>
 {{end}}</ul>{{end}}
 
+{{/* gate-fields: the terms of a dl.fields for a gate's risk, conditions and guidance, each only where the gate states it; the conditions numbered in file order. */}}
+{{define "gate-fields"}}{{with .Risk}}<dt>Risk</dt><dd>{{.}}</dd>
+{{end}}{{with .Conditions}}<dt>Conditions</dt><dd><ol class="notes">{{range .}}<li>{{.}}</li>{{end}}</ol></dd>
+{{end}}{{with .Guidance}}<dt>Guidance</dt><dd><ul class="notes">{{range .}}<li>{{.}}</li>{{end}}</ul></dd>
+{{end}}{{end}}
+
 {{/* junction-row: one row of a junction table: gate, marks, contributor, model, reviewer. */}}
 {{define "junction-cells"}}<th scope="row">{{template "sym" .Gate}}</th><td class="cell">{{template "syms" .Marks}}</td>{{if .Subproject}}<td colspan="3">Subproject <code>{{.Subproject.URL}}</code>, task {{template "task" .Subproject.Task}}</td>{{else}}<td>{{with .Contributor}}{{template "person" .}}{{end}}</td><td>{{with .Model}}<code>{{.}}</code>{{end}}</td><td>{{with .Reviewer}}{{with $.ByDefault}}{{.}}, {{end}}{{template "person" .}}{{end}}</td>{{end}}{{end}}
 
