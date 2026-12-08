@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/nbyoung/tablo v0.2.2-0.20261208151155-973fb739a987
-	github.com/nbyoung/tabloio v0.2.0
+	github.com/nbyoung/tabloio v0.2.2-0.20261208181502-ed93f69b9ba4
 )
 
 require (

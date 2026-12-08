@@ -1128,3 +1128,38 @@ func TestRealBundleConditions(t *testing.T) {
 		t.Errorf("the third condition stands in %v", holders)
 	}
 }
+
+// TestRealBriefConditions covers T8: pat's brief of b2c9 at design holds, in
+// its textarea, the risk and the three conditions of design in order, and
+// holds neither on gate-criteria-alone. The text is tabloio's, printed whole.
+func TestRealBriefConditions(t *testing.T) {
+	brief := func(entry string) string {
+		dir, _ := realEntry(t, entry)
+		n := newDaemon(t, realSource(t, dir), "pat@example.org").page("/queue?brief=b2c9:design").byID("brief-b2c9")
+		if n == nil {
+			t.Fatalf("%s: the page holds no brief of b2c9", entry)
+		}
+		return n.text(false)
+	}
+	text := brief("gate-conditions")
+	at := -1
+	for _, part := range []string{
+		"Risk ", "The solution does not hold across every environment",
+		"1. The design models the composite system's function",
+		"2. The design defines the field evaluation criteria",
+		"3. The design names its sources: every externally sourced component,",
+	} {
+		i := strings.Index(text, part)
+		if i <= at {
+			t.Errorf("the brief lacks %q after offset %d:\n%.1500s", part, at, text)
+			continue
+		}
+		at = i
+	}
+	plain := brief("gate-criteria-alone")
+	for _, part := range []string{"Risk ", "Conditions ", "Guidance "} {
+		if strings.Contains(plain, part) {
+			t.Errorf("the brief of gate-criteria-alone holds %q", part)
+		}
+	}
+}
