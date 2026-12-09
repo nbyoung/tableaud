@@ -1,3 +1,3 @@
-gate: implementation
+gate: unit
 state: nominal
-note: The gate page and the queue draw a gate's risk, conditions and guidance, T1 to T11 stand as design/4a42.md maps them and the unit gate runs them with the corpus at 92d8eee; nothing waits
+note: T1 to T11 pass under go test with the corpus at 92d8eee and node on the path and the real-source tests skip plain; none waits for a later gate but V1 to V3 which validate holds; integrate needs the neighbours at their merges and the export and daemon over gate-conditions
