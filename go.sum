@@ -1,9 +1,9 @@
 github.com/dlclark/regexp2 v1.11.0 h1:G/nrcoOa7ZXlpoa/91N3X7mM3r8eIlMBBJZvsz/mxKI=
 github.com/dlclark/regexp2 v1.11.0/go.mod h1:DHkYz0B9wPfa6wondMfaivmHpzrQ3v9q8cnmRbL6yW8=
-github.com/nbyoung/tablo v0.2.2-0.20261208151155-973fb739a987 h1:1DTQjwmng4WdchLfUIGZkPHOXEzxbrB1GtYP92tRQNo=
-github.com/nbyoung/tablo v0.2.2-0.20261208151155-973fb739a987/go.mod h1:o8EfV1Ce9PIxbaT55xdINRFiBDCHf3X2cqFmQw2HhRk=
-github.com/nbyoung/tabloio v0.2.2-0.20261208181502-ed93f69b9ba4 h1:AYiSeruGhqks3p1DpOOWEUkjrsjn1RWF5j1XZj/tblo=
-github.com/nbyoung/tabloio v0.2.2-0.20261208181502-ed93f69b9ba4/go.mod h1:pcZ0OF70cfYqwNGHVLFKKU4YajI460rbkIZFzAsSKvE=
+github.com/nbyoung/tablo v0.3.0 h1:SNjDHSKLs1b4oLT15Ug/s7P1fSsjKNyGfK3DFnYNOys=
+github.com/nbyoung/tablo v0.3.0/go.mod h1:o8EfV1Ce9PIxbaT55xdINRFiBDCHf3X2cqFmQw2HhRk=
+github.com/nbyoung/tabloio v0.3.0 h1:bw4smtZMYOuqgdP8z6xVpJu64ewC4avPkz6L1RUCXQ0=
+github.com/nbyoung/tabloio v0.3.0/go.mod h1:pipfBRQvByJMybEt+4Fc1mLGHwxbL28/pIKVNbwCmxE=
 github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 h1:1EYB5IzjZawrrnELUi78f9fPu57HuXjmddZPjrls/28=
 github.com/santhosh-tekuri/jsonschema/v6 v6.0.3/go.mod h1:JXeL+ps8p7/KNMjDQk3TCwPpBy0wYklyWTfbkIzdIFU=
 golang.org/x/text v0.42.0 h1:JbOZXgfeCPU9gacVtYliJqOhD+zhrEqK4LfdpmlUZqI=
