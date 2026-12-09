@@ -1,3 +1,3 @@
-gate: implementation
+gate: integrate
 state: nominal
-note: The gate page and the queue draw a gate's risk, conditions and guidance, T1 to T11 stand as design/4a42.md maps them and the unit gate runs them with the corpus at 92d8eee; nothing waits
+note: The pages assemble with tablo at 973fb73 and tabloio at ed93f69 and read tabloio 099d07c and tablotui b7cf0d1 with matching labels; validate needs the owner reading the gate page and the queue in a browser and a screen reader at plan T9 for V1 to V3

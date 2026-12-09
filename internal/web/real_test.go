@@ -1022,9 +1022,13 @@ func TestRealGateConditions(t *testing.T) {
 	if strings.Contains(glance, "<details class=\"detail\" open") || strings.Contains(glance, "<details open") {
 		t.Error("a fold of the gate page arrives open at glance")
 	}
-	for _, key := range []string{"undefined", "defined", "design", "release"} {
-		if row := gateRow(t, glance, key); !strings.Contains(row, "<code>"+key+"</code>") {
-			t.Errorf("glance: the row of %s lost its key", key)
+	for _, g := range [][3]string{{"undefined", "❔", "Undefined"}, {"defined", "📝", "Defined"}, {"design", "📐", "Design"}, {"release", "🚀", "Release"}} {
+		row := gateRow(t, glance, g[0])
+		if !strings.Contains(row, "<code>"+g[0]+"</code>") {
+			t.Errorf("glance: the row of %s lost its key", g[0])
+		}
+		if !strings.Contains(row, ">"+g[1]+"</span>") || !strings.Contains(row, ">"+g[2]+"</summary>") {
+			t.Errorf("glance: the row of %s lost its symbol or name:\n%s", g[0], row)
 		}
 	}
 
