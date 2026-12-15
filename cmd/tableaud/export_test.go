@@ -92,7 +92,7 @@ func TestExportCommand(t *testing.T) {
 	if strings.Count(stdout, "\n") != 1 || stderr != "" {
 		t.Errorf("standard output %q, standard error %q", stdout, stderr)
 	}
-	for _, f := range []string{"index.html", "manifest.json", "static/tableaud.css", "task-9f31.html"} {
+	for _, f := range []string{"index.html", "manifest.json", "static/tableaud.css", "static/logo-flat.svg", "static/logo-outline.svg", "task-9f31.html"} {
 		if _, err := os.Stat(filepath.Join(out, filepath.FromSlash(f))); err != nil {
 			t.Error(err)
 		}
@@ -108,8 +108,8 @@ func TestExportCommand(t *testing.T) {
 		}
 		return nil
 	})
-	if m[1] != "33" || files != 33 {
-		t.Errorf("%s files in the line, %d on disk, want 33", m[1], files)
+	if m[1] != "35" || files != 35 {
+		t.Errorf("%s files in the line, %d on disk, want 35", m[1], files)
 	}
 
 	// The output now holds something: exit 1, unchanged.

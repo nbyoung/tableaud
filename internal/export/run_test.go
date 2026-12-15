@@ -564,6 +564,9 @@ func scanBundle(t *testing.T, dir string, textOK bool) {
 			t.Fatal(err)
 		}
 		page := string(b)
+		// The masthead's logo is the one image: an img that names a file of
+		// static/. Any other src is a script's or an embed's.
+		page = strings.ReplaceAll(page, `<img src="static/`, "<img ")
 		for _, bad := range []string{"://", `href="/`, " src=", "<script", "<form", "<button", "<input", "hx-", "javascript:"} {
 			if strings.Contains(page, bad) && (!textOK || bad != "://") {
 				t.Errorf("%s holds %q", p, bad)
@@ -827,7 +830,7 @@ func TestRunFixture(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if res.Files != 32+1 || res.Project.Ref != "main" {
+	if res.Files != 34+1 || res.Project.Ref != "main" {
 		t.Errorf("result %+v", res)
 	}
 	scanBundle(t, o.Out, true)
@@ -837,6 +840,8 @@ func TestRunFixture(t *testing.T) {
 	}
 	for _, want := range []string{
 		`<link rel="stylesheet" href="static/tableaud.css">`,
+		`<link rel="icon" type="image/svg+xml" href="static/logo-outline.svg">`,
+		`<a class="brand" href="index.html"><img src="static/logo-flat.svg" alt="" width="40" height="40"><span class="sr">Tableaux</span></a>`,
 		`<a href="task.html">Task</a>`,
 		` · viewer: an observer</p>`,
 		`<main id="main" class="v-tableau">`,
@@ -854,7 +859,7 @@ func TestRunFixture(t *testing.T) {
 	if !strings.Contains(string(list), `<a href="queue-ben@example.org.html">queue<span class="sr"> of ben@example.org</span></a>`) || !strings.Contains(string(list), `<a href="context-ada@example.org.html">corner<span class="sr"> of ada@example.org</span></a>`) {
 		t.Errorf("queue.html does not list the people:\n%s", list)
 	}
-	for _, f := range []string{"static/tableaud.css", "manifest.json", "task-9f31.html", "context-4e2b.html", "history-c07d.html"} {
+	for _, f := range []string{"static/tableaud.css", "static/logo-flat.svg", "static/logo-outline.svg", "manifest.json", "task-9f31.html", "context-4e2b.html", "history-c07d.html"} {
 		if _, err := os.Stat(filepath.Join(o.Out, filepath.FromSlash(f))); err != nil {
 			t.Error(err)
 		}

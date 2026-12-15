@@ -16,10 +16,11 @@ import (
 	"github.com/nbyoung/tableaud/internal/source"
 )
 
-// The files a bundle holds beside the golden list: the style sheet every page
-// asks the linker for, which the design's "What the bundle holds" places under
-// static/ and its golden list, drawn before any template, leaves out.
-var assetsOfTheTemplates = []string{"static/tableaud.css"}
+// The files a bundle holds beside the golden list: the style sheet, the
+// masthead's logo and the icon every page asks the linker for, which the
+// design's "What the bundle holds" places under static/ and its golden list,
+// drawn before any template, leaves out.
+var assetsOfTheTemplates = []string{"static/logo-flat.svg", "static/logo-outline.svg", "static/tableaud.css"}
 
 // corpusEntry copies a built entry of the corpus, with its .git and its
 // submodule, into a directory of the test, as cmd/tableaud's test does. It

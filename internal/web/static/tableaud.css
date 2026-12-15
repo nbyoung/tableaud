@@ -1,13 +1,13 @@
-/* shared: identical in every mockup under docs/mockups/; do not edit */
+/* shared: from the mockups under tableaux/docs/mockups/, with the palette of tableaux/brand/source/tableaux_colours.json */
 :root {
   --bg: #fcfcfa; --fg: #1c1d1f; --muted: #5d6066; --line: #d9d9d4; --band: #f1f1ec;
-  --accent: #1f5fa8; --mark: #fff3c4; --prov: #f4f0fa; --prov-line: #b9a8d6;
+  --accent: #663d80; --mark: #fff3c4; --prov: #f4f0fa; --prov-line: #663d80; --stalled: #cf253e;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #17181a; --fg: #e6e6e3; --muted: #a2a5ab; --line: #3a3c40; --band: #212326;
-    --accent: #8ab8ee; --mark: #4a4010; --prov: #231f2c; --prov-line: #6a5a8a;
+    --accent: #c8a6dd; --mark: #4a4010; --prov: #231f2c; --prov-line: #c8a6dd; --stalled: #ec6a7a;
   }
 }
 * { box-sizing: border-box; }
@@ -122,6 +122,12 @@ p.levels a[aria-current="true"] { color: var(--fg); font-weight: 600; text-decor
 .context strong { color: var(--fg); }
 .context.norole { background: var(--mark); --muted: var(--fg); }
 
+/* masthead: the logo beside the navigation and the context lines */
+header.site { display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; align-items: center; }
+header.site > :not(.brand) { grid-column: 2; }
+header.site > .brand { grid-column: 1; grid-row: 1 / span 3; align-self: start; line-height: 0; }
+header.site > .brand img { display: block; width: 2.5rem; height: 2.5rem; }
+
 /* gates */
 .v-gates table.legend th.gate { width: 4.5rem; }
 .v-gates table.legend td.cell { font-size: 1.25rem; line-height: 1.2; }
@@ -189,7 +195,7 @@ p.levels a[aria-current="true"] { color: var(--fg); font-weight: 600; text-decor
 
 /* audit */
 .v-audit .sev { border: 1px solid var(--muted); border-radius: .25rem; font-size: .8125rem; padding: 0 .35rem; white-space: nowrap; }
-.v-audit .sev.error { border: 2px solid var(--fg); font-weight: 700; text-transform: uppercase; }
+.v-audit .sev.error { border: 2px solid var(--stalled); font-weight: 700; text-transform: uppercase; }
 .v-audit .sev.warning { border-color: var(--fg); font-weight: 600; }
 .v-audit .sev.information { border-style: dashed; color: var(--muted); }
 .v-audit p.counts { font-size: 1.125rem; margin: .5rem 0; }
@@ -197,6 +203,7 @@ p.levels a[aria-current="true"] { color: var(--fg); font-weight: 600; text-decor
 
 /* narrow screens: every rule for a width under 40rem, after the shared one */
 @media (max-width: 40rem) {
+  header.site > .brand img { width: 2rem; height: 2rem; }
   .v-queue ol.items > li { grid-template-columns: 1fr 1fr; }
   .v-queue ol.items > li > .q-task { grid-column: 1 / -1; }
   dl.fields dd + dd { grid-column: 1; }
