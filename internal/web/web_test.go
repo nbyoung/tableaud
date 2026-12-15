@@ -236,9 +236,10 @@ func TestStaticHoldsHTMX(t *testing.T) {
 	}
 }
 
-// sharedBlock is the SHA-256 of the mockups' shared style block, from
-// "/* shared:" through "/* end shared */" and its newline.
-const sharedBlock = "7289aef000dc49c36b5a0a37a382b7ad092f718156d5372ec8ee1d5d0d17d5fe"
+// sharedBlock is the SHA-256 of the shared style block, from "/* shared:"
+// through "/* end shared */" and its newline: the mockups' block with the
+// Tableaux palette.
+const sharedBlock = "900cd5d43ee0798036e88f8173d170dfded0b008e7a34741b25c182f338e9640"
 
 // TestStyleSheetStartsWithTheSharedBlock covers the style half of T20.
 func TestStyleSheetStartsWithTheSharedBlock(t *testing.T) {

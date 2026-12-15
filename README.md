@@ -1,4 +1,4 @@
-# tableaud
+# <img src="internal/web/static/logo-flat.svg" alt="" width="48" height="48"> tableaud
 
 The Tableaux graphical front end: a local daemon that serves every view as HTML with role-specific progressive disclosure, and a static export.
 
@@ -62,7 +62,7 @@ internal/web/            # what a page is, for the daemon and the export alike
   views.go params.go     # the ten views, the validated parameters, Link and Linker
   page.go render.go      # Page and its address methods; Render, with the three shapes of one route
   templates/             # html/template files: base.html is the frame, views/ holds one file per view
-  static/                # tableaud.css, tableaud.js and the vendored HTMX with its licence and a README
+  static/                # tableaud.css, tableaud.js, the three logos, and the vendored HTMX with its licence and a README
 internal/export/         # the static bundle: the plan, the linker, the check, the manifest and the writer
 internal/serve/          # the HTTP side: routes, the query scheme, the Linker, the watcher, the cache, the Host check
 scripts/vendor-htmx.sh   # fetches the pinned HTMX release
@@ -148,6 +148,24 @@ vendors it rather than adding a package manager or a build step:
   commit the two files with the SHA-256 the script prints.
 - `TestStaticHoldsHTMX` fails until the script has run, so a checkout without
   the vendored files does not pass the tests.
+
+## Brand assets
+
+The Tableaux marks and palette live in the `tableaux` repository under
+[`brand/`](https://github.com/nbyoung/tableaux/tree/main/brand), and this
+repository copies what it serves:
+
+- `internal/web/static/logo-3d.svg`, `logo-flat.svg` and `logo-outline.svg`
+  are `brand/assets/` byte for byte. The daemon's masthead shows the 3D logo
+  and its tab the flat one; an export's masthead shows the flat logo and its
+  tab the outline, which marks a static snapshot.
+- The shared block of `tableaud.css` carries the palette of
+  `brand/source/tableaux_colours.json`: Provenance Plum for links, focus and
+  provenance, Rule Ink and Sheet Paper for text and bands, and Stalled Red for
+  the audit's errors, each with its dark value.
+- To refresh, run `brand/extract.py` in `tableaux` and copy the three logos
+  here. `TestLogosMatchTableaux` compares them with a `tableaux` checkout beside
+  this one or at `TABLEAUX_DIR`, and skips without one.
 
 ## Licence
 

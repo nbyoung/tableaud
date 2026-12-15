@@ -266,7 +266,7 @@ func TestSheetAccess(t *testing.T) {
 	got.WriteString("theme\tkind\tmark\tground\tfloor\tratio\n")
 	for _, name := range []string{"light", "dark"} {
 		th := themes[name]
-		if len(th) != 9 {
+		if len(th) != 10 {
 			t.Fatalf("%s: %d colours", name, len(th))
 		}
 		for _, ground := range []string{"bg", "band", "prov", "mark"} {

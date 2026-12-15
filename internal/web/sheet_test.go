@@ -172,7 +172,7 @@ func TestStyleSheet(t *testing.T) {
 	for _, m := range regexp.MustCompile(`--([a-z-]+):`).FindAllStringSubmatch(shared, -1) {
 		tokens[m[1]] = true
 	}
-	if len(tokens) != 10 { // nine colours and --mono
+	if len(tokens) != 11 { // ten colours and --mono
 		t.Errorf("the shared block declares %d tokens", len(tokens))
 	}
 	if m := hexColour.FindString(own); m != "" {

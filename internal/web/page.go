@@ -115,6 +115,30 @@ func (p *Page) Anchor(kind, key string) string {
 // method, and false when the medium gives it no link; the Linker answers.
 func (p *Page) Reference(ref string) (string, bool) { return p.Link.Reference(ref) }
 
+// Logo returns the static file of the masthead's logo: the 3D logo on the
+// daemon's pages and the flat logo on the export's. The files come from
+// brand/assets/ of the tableaux repository.
+func (p *Page) Logo() string {
+	if p.Scripts {
+		return "logo-3d.svg"
+	}
+	return "logo-flat.svg"
+}
+
+// Icon returns the static file of the page's icon: the flat logo for a live
+// page of the daemon and the outline logo for a snapshot of the export, so
+// that a browser's tab tells one from the other.
+func (p *Page) Icon() string {
+	if p.Scripts {
+		return "logo-flat.svg"
+	}
+	return "logo-outline.svg"
+}
+
+// Home returns the address the masthead's logo leads to: the global tableau,
+// with the sticky parameters, which is the export's index.html.
+func (p *Page) Home() string { return p.To("tableau") }
+
 // Nav returns the ten entries of the navigation, each with the sticky
 // parameters and no focus.
 func (p *Page) Nav() []NavItem {

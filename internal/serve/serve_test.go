@@ -772,11 +772,11 @@ func (f *failing) View(ctx context.Context, r source.Request) (source.Result, er
 	return res, err
 }
 
-// TestStatic covers T20's HTTP half: the script, the style sheet and HTMX are
-// served with a tag and revalidate; a directory is a 404.
+// TestStatic covers T20's HTTP half: the script, the style sheet, HTMX and the
+// three logos are served with a tag and revalidate; a directory is a 404.
 func TestStatic(t *testing.T) {
 	s := newRig(t)
-	for _, name := range []string{"tableaud.css", "tableaud.js", "htmx/htmx.min.js", "htmx/LICENSE"} {
+	for _, name := range []string{"tableaud.css", "tableaud.js", "htmx/htmx.min.js", "htmx/LICENSE", "logo-3d.svg", "logo-flat.svg", "logo-outline.svg"} {
 		want, err := fs.ReadFile(web.Static, "static/"+name)
 		if err != nil {
 			t.Fatal(err)
@@ -801,14 +801,19 @@ func TestStatic(t *testing.T) {
 	if ct := get(s, "/static/tableaud.css").Header().Get("Content-Type"); !strings.HasPrefix(ct, "text/css") {
 		t.Errorf("style type %q", ct)
 	}
+	if ct := get(s, "/static/logo-3d.svg").Header().Get("Content-Type"); ct != "image/svg+xml" {
+		t.Errorf("logo type %q", ct)
+	}
 	for _, p := range []string{"/static/", "/static/htmx/", "/static/nosuch.js", "/static/../static/tableaud.js", "/static//tableaud.css"} {
 		if r := get(s, p); r.Code != 404 && r.Code != 301 {
 			t.Errorf("%s: %d", p, r.Code)
 		}
 	}
-	// The page names the style sheet and the scripts through the Linker.
+	// The page names the style sheet, the scripts, the icon and the logo
+	// through the Linker: the daemon's page shows the 3D logo and the flat icon.
 	body := get(s, "/tableau").Body.String()
-	for _, want := range []string{`href="/static/tableaud.css"`, `src="/static/htmx/htmx.min.js"`, `src="/static/tableaud.js"`, `"allowEval":false`} {
+	for _, want := range []string{`href="/static/tableaud.css"`, `src="/static/htmx/htmx.min.js"`, `src="/static/tableaud.js"`, `"allowEval":false`,
+		`<link rel="icon" type="image/svg+xml" href="/static/logo-flat.svg">`, `<a class="brand" href="/tableau"><img src="/static/logo-3d.svg"`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("the page lacks %s", want)
 		}
